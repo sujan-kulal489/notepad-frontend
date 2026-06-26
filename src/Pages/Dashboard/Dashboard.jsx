@@ -1,16 +1,48 @@
+import { useEffect , useState } from 'react';
 import './Dashboard.css'
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import toast from 'react-hot-toast';
+
+
 
 export function Dashboard() {
     const navigate=useNavigate();
 
-  const notes = [
-    { id: 1, title: "React Notes" },
-    { id: 2, title: "JavaScript Notes" },
-    { id: 3, title: "CSS Notes" },
-    { id: 4, title: "Node.js Notes" },
-    { id: 5, title: "MongoDB Notes" },
-  ];
+
+    const [notes , setNotes] = useState([]);
+
+    useEffect(()=>{
+      async function getnotes() {
+        const response=await axios.get("http://localhost:3000/api/notes/getNotes",{
+          withCredentials : true
+        });
+  
+        setNotes(response.data.userNotes);   
+      }
+      getnotes();
+    },[]);
+
+    useEffect(()=>{
+      console.log(notes);
+    },[notes]);
+
+
+
+    async function handleDelete(e, id ){
+      e.stopPropagation();
+      try{
+        await axios.delete(`http://localhost:3000/api/notes/deleteNote/${id}`);
+
+        setNotes((prevNotes) => prevNotes.filter((note) => note._id != id));
+
+        toast.success("Note Deleted successfully");
+      }catch(err){
+        toast.error(err.response?.data?.message ||"Something went wrong ..Try again");
+        console.log(err);
+      }
+    }
+
 
   return (
     <div className="dashboard">
@@ -27,11 +59,12 @@ export function Dashboard() {
         />
       </div>
 
-      <div className="notes-grid">
+      <div className="notes-grid" >
         {notes.map((note) => (
-          <div className="note-card" key={note.id}>
+          <div className="note-card" key={note._id} onClick={() =>  navigate(`/editNote/${note._id}`)}>
             <h3>{note.title}</h3>
             <p>Click to view full note...</p>
+            <button className='delete-btn' onClick={(e) => handleDelete(e , note._id)}>Delete</button>
           </div>
         ))}
       </div>

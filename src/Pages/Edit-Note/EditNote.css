@@ -1,0 +1,101 @@
+.edit-mainContainer {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 20px;
+}
+
+.edit-container {
+    width: 600px;
+    min-height: 550px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.edit-text {
+    padding: 14px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #f4f6f8;
+    outline: none;
+    transition: 0.3s;
+}
+
+.edit-text:focus {
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+}
+
+.edit-description {
+    flex: 1; /* Takes all remaining space */
+    width: 100%;
+    min-height: 350px;
+
+    padding: 15px;
+    font-size: 16px;
+    line-height: 1.6;
+
+    border: none;
+    border-radius: 10px;
+    background: #f4f6f8;
+    resize: none;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.edit-description:focus {
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+}
+
+.edit-button {
+    position: relative;
+    overflow: hidden;
+
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+}
+
+/* Shine effect */
+.edit-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.7),
+        transparent
+    );
+    transition: 0.6s;
+}
+
+.edit-button:hover::before {
+    left: 150%;
+}
