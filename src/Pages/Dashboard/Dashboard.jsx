@@ -12,29 +12,42 @@ export function Dashboard() {
 
     const [notes , setNotes] = useState([]);
 
-    useEffect(()=>{
-      async function getnotes() {
-        const response=await axios.get("http://localhost:3000/api/notes/getNotes",{
-          withCredentials : true
-        });
-  
-        setNotes(response.data.userNotes);   
-      }
-      getnotes();
-    },[]);
+    useEffect(() => {
+      async function loadAll(){
+        try{
+          await axios.get("http://localhost:3000/api/auth/checkCookie",{
+            withCredentials : true
+          });
 
-    useEffect(()=>{
-      console.log(notes);
-    },[notes]);
+          const response=await axios.get("http://localhost:3000/api/notes/getNotes",{
+            withCredentials : true
+          });
+    
+          setNotes(response.data.userNotes);   
+        }catch(err){
+          toast.error("Unauthorized");
+          navigate("/");
+        }
+      }
+      loadAll();
+    },[navigate]);
+
+
+
+  
+
+    
 
 
 
     async function handleDelete(e, id ){
       e.stopPropagation();
       try{
-        await axios.delete(`http://localhost:3000/api/notes/deleteNote/${id}`);
+        await axios.delete(`http://localhost:3000/api/notes/deleteNote/${id}`,{
+          withCredentials : true
+        });
 
-        setNotes((prevNotes) => prevNotes.filter((note) => note._id != id));
+        setNotes((prevNotes) => prevNotes.filter((note) => note._id !== id));
 
         toast.success("Note Deleted successfully");
       }catch(err){
